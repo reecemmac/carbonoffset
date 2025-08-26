@@ -1,0 +1,280 @@
+🎯 High-level product spec (what to build)
+
+Web app for corporates to buy offsets and get a SARS-usable COAS retirement certificate (PDF).
+
+Back-office for you to allocate serials from inventory and trigger retirement.
+
+Immutable audit trail, daily reconciliation, dual-control for retirement.
+
+No blockchain; plain Postgres + strong controls. (Option 2 anchoring can come later.)
+
+🧠 System prompt for the chatbot
+
+You are building a secure, centralized B2B web application for South African corporates to purchase carbon offsets and download SARS-usable COAS retirement certificates. Prioritize security, auditability, and clean UX. Implement a React/Next.js frontend, a FastAPI (Python) backend, and PostgreSQL. Include a simple worker/queue for retirement jobs. Ship with unit/integration tests, seed scripts, and docker compose. Follow the data model and API below exactly. Enforce RBAC: roles = {ADMIN, OPS, CFO}. Implement dual-control for retirement (two distinct OPS approvals). Generate a certificate PDF with project/serials/COAS ref and SHA-256 hash. Log every state change in an append-only audit_log.
+
+📦 Monorepo structure the chatbot should generate
+/carbon-coas-app
+  /frontend   (Next.js + TypeScript)
+  /backend    (FastAPI + Python 3.11)
+  /worker     (Python worker for retirement jobs)
+  /infra      (docker-compose.yml, db migrations, seed scripts)
+  /shared     (types, OpenAPI spec)
+  /tests      (API + e2e Playwright)
+
+🗄️ PostgreSQL schema (DDL the chatbot should create)
+create table companies (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  reg_number text,
+  vat_number text,
+  kyc_status text not null default 'PENDING',
+  created_at timestamptz not null default now()
+);
+
+create table users (
+  id uuid primary key default gen_random_uuid(),
+  company_id uuid references companies(id),
+  email text unique not null,
+  password_hash text not null,
+  role text not null check (role in ('ADMIN','OPS','CFO')),
+  mfa_secret text,
+  created_at timestamptz not null default now()
+);
+
+create table projects (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  standard text not null,           -- Verra/GS/CDM
+  registry text not null,           -- e.g., Verra Registry
+  methodology text,
+  country text not null,
+  coas_eligible boolean not null default true
+);
+
+create table credit_lots (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid references projects(id) not null,
+  vintage_year int not null,
+  serial_start text not null,
+  serial_end text not null,
+  qty_total int not null check (qty_total > 0),
+  qty_locked int not null default 0,
+  qty_retired int not null default 0,
+  custody_status text not null default 'IN_CUSTODY', -- IN_CUSTODY/EXHAUSTED
+  created_at timestamptz not null default now()
+);
+
+create table orders (
+  id uuid primary key default gen_random_uuid(),
+  company_id uuid references companies(id) not null,
+  qty_tonnes int not null check (qty_tonnes > 0),
+  price_per_t numeric(12,2) not null,
+  currency text not null default 'ZAR',
+  status text not null check (status in ('PENDING_PAYMENT','PAID','ALLOCATED','RETIREMENT_IN_PROGRESS','COMPLETED','CANCELLED')) default 'PENDING_PAYMENT',
+  created_by uuid references users(id),
+  created_at timestamptz not null default now()
+);
+
+create table allocations (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid references orders(id) not null,
+  credit_lot_id uuid references credit_lots(id) not null,
+  qty_allocated int not null check (qty_allocated > 0),
+  serials_json jsonb not null,  -- precise serial list
+  created_at timestamptz not null default now()
+);
+
+create table retirements (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid references orders(id) not null,
+  retirement_status text not null check (retirement_status in ('READY','AWAITING_APPROVAL','APPROVED','SENT_TO_REGISTRY','CONFIRMED','FAILED')) default 'READY',
+  coas_reference text,
+  retired_at timestamptz,
+  approver_one uuid references users(id),
+  approver_two uuid references users(id),
+  failure_reason text,
+  created_at timestamptz not null default now()
+);
+
+create table certificates (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid unique references orders(id) not null,
+  pdf_url text not null,
+  sha256_hash text not null,
+  issued_at timestamptz not null default now()
+);
+
+create table audit_log (
+  id bigserial primary key,
+  actor_user_id uuid,
+  action text not null,
+  entity_type text not null,
+  entity_id uuid,
+  payload_json jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+
+DB rules the chatbot must implement
+
+audit_log is append-only (no updates/deletes; DB trigger to block).
+
+Check constraint: approver_one <> approver_two on retirements when status becomes APPROVED.
+
+Daily view for reconciliation:
+
+create view v_lot_recon as
+select cl.id,
+       cl.qty_total,
+       cl.qty_locked,
+       cl.qty_retired,
+       (cl.qty_total - cl.qty_locked - cl.qty_retired) as qty_free
+from credit_lots cl;
+
+🔌 Backend API (OpenAPI summary the chatbot should implement)
+
+Auth & RBAC
+
+POST /auth/login → JWT, enforce MFA if enabled.
+
+POST /auth/enable-mfa (user)
+
+GET /me (role + company)
+
+Companies & Users (ADMIN)
+
+POST /companies
+
+POST /users (assign role, company)
+
+Catalog & Inventory (OPS/ADMIN)
+
+GET /projects
+
+POST /projects
+
+GET /credit-lots
+
+POST /credit-lots (ingest lots + serials)
+
+GET /inventory/summary (free/locked/retired)
+
+Orders (CFO)
+
+POST /orders {qty_tonnes}
+
+POST /orders/{id}/pay (simulate EFT confirmation for pilot)
+
+GET /orders/{id} (with allocations, retirement, certificate)
+
+Allocation & Retirement (OPS)
+
+POST /orders/{id}/allocate → generates allocations, moves lot qty to qty_locked, sets order ALLOCATED
+
+POST /orders/{id}/retirement/request → create retirements with AWAITING_APPROVAL
+
+POST /retirements/{id}/approve (OPS user #1)
+
+POST /retirements/{id}/approve-second (OPS user #2) → status APPROVED → enqueue job
+
+Worker hooks
+
+POST /worker/registry/retire (internal) → calls external registry/COAS (mock in pilot)
+
+On success: set retirements = CONFIRMED, write coas_reference, move qty_locked → qty_retired on lots
+
+Generate certificate: POST /orders/{id}/certificate → returns {pdf_url, sha256_hash}; set order COMPLETED
+
+Certificates (CFO)
+
+GET /certificates/{order_id} → streams PDF
+
+GET /verify/{order_id} → returns {sha256_hash, issued_at} (for auditors)
+
+Audit & Recon (ADMIN/OPS)
+
+GET /audit?entity_type=&entity_id=
+
+GET /reconciliation/daily
+
+🖥️ Frontend UX (flows the chatbot should implement)
+
+CFO dashboard
+
+Cards: Estimated carbon tax, Offsets purchased, Certificates ready.
+
+Flow: “Buy offsets” → enter tonnes → show fixed quote (price/t + fees) → pay → “Allocated” → “Retirement in progress” → “Certificate ready (Download)”.
+
+Certificate drawer: project(s), serials (collapsible), vintage, COAS ref, retirement date, PDF + SHA-256.
+
+OPS console
+
+Inventory view: lots with qty_free/locked/retired.
+
+Order detail: allocate wizard (auto-suggest lots; allow manual tweak of serials), retirement request button.
+
+Dual-approval panel (only shows for users not the requester).
+
+Registry status feed (mockable).
+
+ADMIN
+
+Users & roles; company KYC status.
+
+🔐 Security & controls the chatbot must add
+
+Password + MFA (TOTP). JWT rotation & short TTLs.
+
+Role checks on every route. Company scoping for CFO users.
+
+Dual-control enforced in DB (approval users must be different).
+
+WORM-like storage for PDFs (object-lock or versioning + deny delete in prod).
+
+Hash each final PDF (SHA-256) and store in DB + footer of the certificate.
+
+🧾 Certificate PDF the chatbot must generate
+
+Company legal name & reg no.
+
+Project(s), methodology, standard, country, vintage.
+
+Exact serials retired (range collapsed but retrievable).
+
+Tonnes retired, retirement date/time (UTC+2).
+
+COAS reference / registry transaction ID.
+
+Your FSP number, FIC registration, contact.
+
+SHA-256 of the PDF printed on the footer.
+
+QR code linking to /verify/{order_id}.
+
+🛠️ Worker & “registry” integration (pilot)
+
+For pilot, create a mock COAS adapter:
+
+POST /mock-registry/retire → returns {coas_reference: "COAS-2025-000123"}
+
+Adapter interface so you can later swap to the real COAS/registry.
+
+Worker retries with backoff; failure logs to audit_log and sets FAILED.
+
+✅ Tests & acceptance criteria (the chatbot should include)
+
+Unit tests for allocation math (never oversubscribe lots).
+
+Property test: qty_total = free + locked + retired.
+
+Dual-control tests (same user cannot approve twice).
+
+E2E: CFO creates order → OPS allocates → OPS approves twice → worker retires (mock) → certificate issued → hash verifies.
+
+Reconciliation test: daily view matches lot arithmetic.
+
+🚀 Deployment (docker compose for local)
+
+Services: frontend, backend, worker, postgres, minio (PDF storage), mailhog (emails).
+
+Seed script: creates demo projects/lots and a CFO+OPS+ADMIN user.
