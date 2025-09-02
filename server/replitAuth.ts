@@ -1,3 +1,4 @@
+
 import * as client from "openid-client";
 import { Strategy, type VerifyFunction } from "openid-client/passport";
 
@@ -8,8 +9,27 @@ import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
 
-if (!process.env.REPLIT_DOMAINS) {
+// Allow disabling auth in local development
+const DISABLE_AUTH = process.env.DISABLE_AUTH === "true";
+
+if (!DISABLE_AUTH && !process.env.REPLIT_DOMAINS) {
   throw new Error("Environment variable REPLIT_DOMAINS not provided");
+}
+
+function parseCookies(cookieHeader: string | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!cookieHeader) return out;
+  for (const part of cookieHeader.split(";")) {
+    const [k, v] = part.split("=");
+    if (k && v) out[k.trim()] = decodeURIComponent(v.trim());
+  }
+  return out;
+}
+
+function isDevAuthed(cookieHeader?: string) {
+  const cookies = parseCookies(cookieHeader);
+  // default to authenticated if cookie not set
+  return cookies["dev_auth"] !== "0";
 }
 
 const getOidcConfig = memoize(
@@ -67,6 +87,33 @@ async function upsertUser(
 }
 
 export async function setupAuth(app: Express) {
+  if (DISABLE_AUTH) {
+    // Minimal dev auth with cookie-controlled toggle
+    app.use((req, res, next) => {
+      const authed = isDevAuthed(req.headers.cookie);
+      if (authed) {
+        (req as any).user = {
+          claims: { sub: "dev-user", email: "dev@example.com" },
+        };
+      } else {
+        // Ensure user is not present when "logged out"
+        (req as any).user = undefined;
+      }
+      (req as any).isAuthenticated = () => authed;
+      next();
+    });
+    // Dev login/logout: set a cookie flag and redirect
+    app.get("/api/logout", (_req, res) => {
+      res.setHeader("Set-Cookie", "dev_auth=0; Path=/; HttpOnly; SameSite=Lax");
+      res.redirect("/");
+    });
+    app.get("/api/login", (_req, res) => {
+      res.setHeader("Set-Cookie", "dev_auth=1; Path=/; HttpOnly; SameSite=Lax");
+      res.redirect("/");
+    });
+    return;
+  }
+
   app.set("trust proxy", 1);
   app.use(getSession());
   app.use(passport.initialize());
@@ -128,6 +175,13 @@ export async function setupAuth(app: Express) {
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {
+  if (DISABLE_AUTH) {
+    // In dev, honor logout via cookie by returning 401 when dev_auth=0
+    if (!isDevAuthed(req.headers.cookie)) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    return next();
+  }
   const user = req.user as any;
 
   if (!req.isAuthenticated() || !user.expires_at) {
@@ -155,3 +209,4 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
     return;
   }
 };
+

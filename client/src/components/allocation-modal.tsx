@@ -12,13 +12,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { X, CheckCircle, AlertTriangle } from "lucide-react";
+import type { Order, CreditLot } from "@shared/schema";
+
+type AllocationItem = {
+  creditLotId: string;
+  qtyAllocated: number;
+  serialsJson: { start?: string; end?: string; allocated: number } | unknown;
+};
 
 interface AllocationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  order?: any;
-  creditLots: any[];
-  onSubmit: (allocations: any[]) => void;
+  order?: Order | null;
+  creditLots: CreditLot[];
+  onSubmit: (allocations: AllocationItem[]) => void;
   isLoading: boolean;
 }
 
@@ -108,10 +115,10 @@ export default function AllocationModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    const allocationList = Object.entries(allocations)
+    const allocationList: AllocationItem[] = Object.entries(allocations)
       .filter(([_, qty]) => qty > 0)
       .map(([lotId, qty]) => {
-        const lot = creditLots.find(l => l.id === lotId);
+        const lot = creditLots.find((l) => l.id === lotId);
         return {
           creditLotId: lotId,
           qtyAllocated: qty,
@@ -214,7 +221,7 @@ export default function AllocationModal({
                     No credit lots available for allocation.
                   </div>
                 ) : (
-                  availableLots.map((lot: any) => {
+                  availableLots.map((lot) => {
                     const availableQty = lot.qtyTotal - lot.qtyLocked - lot.qtyRetired;
                     const allocatedQty = allocations[lot.id] || 0;
                     

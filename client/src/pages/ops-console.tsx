@@ -27,13 +27,28 @@ import {
   Plus,
 } from "lucide-react";
 
+import type { CreditLot, Project, Order, Retirement } from "@shared/schema";
+
+type InventorySummary = {
+  total: number;
+  locked: number;
+  retired: number;
+  available: number;
+};
+
+type AllocationItem = {
+  creditLotId: string;
+  qtyAllocated: number;
+  serialsJson: unknown;
+};
+
 export default function OPSConsole() {
   const { user, isLoading: authLoading, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState("inventory");
   const [showAllocationModal, setShowAllocationModal] = useState(false);
-  const [selectedOrder, setSelectedOrder] = useState<any>(null);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -44,57 +59,57 @@ export default function OPSConsole() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = "/?login=true";
       }, 500);
       return;
     }
   }, [isAuthenticated, authLoading, toast]);
 
   // Fetch inventory summary
-  const { data: inventorySummary } = useQuery({
+  const { data: inventorySummary } = useQuery<InventorySummary>({
     queryKey: ["/api/inventory/summary"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch credit lots
-  const { data: creditLots = [] } = useQuery({
+  const { data: creditLots = [] } = useQuery<CreditLot[]>({
     queryKey: ["/api/credit-lots"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch projects
-  const { data: projects = [] } = useQuery({
+  const { data: projects = [] } = useQuery<Project[]>({
     queryKey: ["/api/projects"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch pending orders (for allocation)
-  const { data: pendingOrders = [] } = useQuery({
+  const { data: pendingOrders = [] } = useQuery<Order[]>({
     queryKey: ["/api/orders", "PAID"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch pending retirements
-  const { data: pendingRetirements = [] } = useQuery({
+  const { data: pendingRetirements = [] } = useQuery<Retirement[]>({
     queryKey: ["/api/retirements", "AWAITING_APPROVAL"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch retirements awaiting second approval
-  const { data: secondApprovalRetirements = [] } = useQuery({
+  const { data: secondApprovalRetirements = [] } = useQuery<Retirement[]>({
     queryKey: ["/api/retirements", "APPROVED"],
     enabled: !!user,
     retry: false,
   });
 
   // Allocate credits mutation
-  const allocateCreditsMutation = useMutation({
-    mutationFn: async ({ orderId, allocations }: { orderId: string; allocations: any[] }) => {
+  const allocateCreditsMutation = useMutation<Response, Error, { orderId: string; allocations: AllocationItem[] }>({
+    mutationFn: async ({ orderId, allocations }) => {
       return await apiRequest("POST", `/api/orders/${orderId}/allocate`, { allocations });
     },
     onSuccess: () => {
@@ -116,7 +131,7 @@ export default function OPSConsole() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -148,7 +163,7 @@ export default function OPSConsole() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -180,7 +195,7 @@ export default function OPSConsole() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -192,7 +207,7 @@ export default function OPSConsole() {
     },
   });
 
-  const handleAllocateCredits = (order: any) => {
+  const handleAllocateCredits = (order: Order) => {
     setSelectedOrder(order);
     setShowAllocationModal(true);
   };
@@ -326,13 +341,13 @@ export default function OPSConsole() {
                         </TableCell>
                       </TableRow>
                     ) : (
-                      creditLots.map((lot: any) => (
+                      creditLots.map((lot: CreditLot) => (
                         <TableRow key={lot.id} data-testid={`row-lot-${lot.id}`}>
                           <TableCell className="font-medium">
-                            {projects.find((p: any) => p.id === lot.projectId)?.name || 'Unknown Project'}
+                            {projects.find((p: Project) => p.id === lot.projectId)?.name || 'Unknown Project'}
                           </TableCell>
                           <TableCell>
-                            {projects.find((p: any) => p.id === lot.projectId)?.standard || 'N/A'}
+                            {projects.find((p: Project) => p.id === lot.projectId)?.standard || 'N/A'}
                           </TableCell>
                           <TableCell>{lot.vintageYear}</TableCell>
                           <TableCell>{lot.qtyTotal.toLocaleString()}</TableCell>
@@ -380,11 +395,11 @@ export default function OPSConsole() {
                         </TableCell>
                       </TableRow>
                     ) : (
-                      pendingOrders.map((order: any) => (
+                      pendingOrders.map((order: Order) => (
                         <TableRow key={order.id} data-testid={`row-order-${order.id}`}>
                           <TableCell className="font-medium">#{order.id.slice(-8)}</TableCell>
                           <TableCell>
-                            {user?.companies?.find((c: any) => c.id === order.companyId)?.name || 'Unknown Company'}
+                            {user?.companies?.find((c: { id: string; name: string }) => c.id === order.companyId)?.name || 'Unknown Company'}
                           </TableCell>
                           <TableCell>{order.qtyTonnes} tonnes</TableCell>
                           <TableCell>
@@ -422,7 +437,7 @@ export default function OPSConsole() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {pendingRetirements.map((retirement: any) => (
+                    {pendingRetirements.map((retirement: Retirement) => (
                       <div key={retirement.id} className="flex justify-between items-center p-4 border rounded-lg" data-testid={`retirement-${retirement.id}`}>
                         <div>
                           <h3 className="font-medium text-gray-900">Order #{retirement.orderId.slice(-8)}</h3>
@@ -460,7 +475,7 @@ export default function OPSConsole() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {secondApprovalRetirements.map((retirement: any) => (
+                    {secondApprovalRetirements.map((retirement: Retirement) => (
                       <div key={retirement.id} className="flex justify-between items-center p-4 border rounded-lg" data-testid={`retirement-second-${retirement.id}`}>
                         <div>
                           <h3 className="font-medium text-gray-900">Order #{retirement.orderId.slice(-8)}</h3>
@@ -535,12 +550,13 @@ export default function OPSConsole() {
         }}
         order={selectedOrder}
         creditLots={creditLots}
-        onSubmit={(allocations) => 
-          allocateCreditsMutation.mutate({ 
-            orderId: selectedOrder.id, 
-            allocations 
-          })
-        }
+        onSubmit={(allocations) => {
+          if (!selectedOrder) return; // Guard against null
+          allocateCreditsMutation.mutate({
+            orderId: selectedOrder.id,
+            allocations,
+          });
+        }}
         isLoading={allocateCreditsMutation.isPending}
       />
     </div>

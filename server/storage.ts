@@ -32,16 +32,19 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc, sql, inArray } from "drizzle-orm";
+import { nanoid } from 'nanoid';
 
 export interface IStorage {
   // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(userData: { email: string, passwordHash: string, firstName?: string, lastName?: string }): Promise<User>;
 
   // Company operations
   createCompany(company: InsertCompany): Promise<Company>;
   getCompany(id: string): Promise<Company | undefined>;
-  getCompaniesByUserId(userId: string): Promise<Company[]>;
+  getCompaniesByUserId(userId: string): Promise<(Company & { role: UserRole })[]>;
   updateCompanyKycStatus(id: string, status: string): Promise<void>;
 
   // Company user operations
@@ -49,6 +52,7 @@ export interface IStorage {
   getCompanyUser(userId: string, companyId: string): Promise<CompanyUser | undefined>;
   getCompanyUsersByCompany(companyId: string): Promise<CompanyUser[]>;
   getUserRole(userId: string, companyId: string): Promise<UserRole | undefined>;
+  hasAnyAdmin(): Promise<boolean>;
 
   // Project operations
   createProject(project: InsertProject): Promise<Project>;
@@ -66,6 +70,7 @@ export interface IStorage {
   createOrder(order: InsertOrder): Promise<Order>;
   getOrder(id: string): Promise<Order | undefined>;
   getOrdersByCompany(companyId: string): Promise<Order[]>;
+  getOrdersByCompanyAndStatus(companyId: string, status: string): Promise<Order[]>;
   updateOrderStatus(id: string, status: string): Promise<void>;
   getOrderWithDetails(id: string): Promise<any>;
 
@@ -122,6 +127,16 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  async createUser(userData: { email: string, passwordHash: string, firstName?: string, lastName?: string }): Promise<User> {
+    const [user] = await db.insert(users).values({ id: nanoid(), ...userData }).returning();
+    return user;
+  }
+
   // Company operations
   async createCompany(company: InsertCompany): Promise<Company> {
     const [newCompany] = await db.insert(companies).values(company).returning();
@@ -133,7 +148,7 @@ export class DatabaseStorage implements IStorage {
     return company;
   }
 
-  async getCompaniesByUserId(userId: string): Promise<any[]> {
+  async getCompaniesByUserId(userId: string): Promise<(Company & { role: UserRole })[]> {
     const result = await db
       .select({ 
         company: companies,
@@ -142,7 +157,7 @@ export class DatabaseStorage implements IStorage {
       .from(companies)
       .innerJoin(companyUsers, eq(companies.id, companyUsers.companyId))
       .where(eq(companyUsers.userId, userId));
-    return result.map(r => ({ ...r.company, role: r.role }));
+    return result.map((r: { company: Company; role: UserRole }) => ({ ...r.company, role: r.role }));
   }
 
   async updateCompanyKycStatus(id: string, status: string): Promise<void> {
@@ -151,6 +166,13 @@ export class DatabaseStorage implements IStorage {
 
   // Company user operations
   async createCompanyUser(companyUser: InsertCompanyUser): Promise<CompanyUser> {
+    // Enforce single ADMIN globally
+    if (companyUser.role === 'ADMIN') {
+      const alreadyHasAdmin = await this.hasAnyAdmin();
+      if (alreadyHasAdmin) {
+        throw new Error('An ADMIN user already exists. Only one ADMIN is allowed.');
+      }
+    }
     const [newCompanyUser] = await db.insert(companyUsers).values(companyUser).returning();
     return newCompanyUser;
   }
@@ -170,6 +192,14 @@ export class DatabaseStorage implements IStorage {
   async getUserRole(userId: string, companyId: string): Promise<UserRole | undefined> {
     const companyUser = await this.getCompanyUser(userId, companyId);
     return companyUser?.role as UserRole;
+  }
+
+  async hasAnyAdmin(): Promise<boolean> {
+    const existing = await db
+      .select({ id: companyUsers.id })
+      .from(companyUsers)
+      .where(eq(companyUsers.role, 'ADMIN'));
+    return existing.length > 0;
   }
 
   // Project operations
@@ -232,6 +262,14 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(orders)
       .where(eq(orders.companyId, companyId))
+      .orderBy(desc(orders.createdAt));
+  }
+
+  async getOrdersByCompanyAndStatus(companyId: string, status: string): Promise<Order[]> {
+    return await db
+      .select()
+      .from(orders)
+      .where(and(eq(orders.companyId, companyId), eq(orders.status, status)))
       .orderBy(desc(orders.createdAt));
   }
 
@@ -322,7 +360,7 @@ export class DatabaseStorage implements IStorage {
       .innerJoin(orders, eq(certificates.orderId, orders.id))
       .where(eq(orders.companyId, companyId))
       .orderBy(desc(certificates.issuedAt));
-    return result.map(r => r.certificate);
+    return result.map((r: { certificate: Certificate }) => r.certificate);
   }
 
   // Audit log operations

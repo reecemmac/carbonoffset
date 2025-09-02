@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COAS Carbon Offset Platform - South African Carbon Credit Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#0066CC',
+                        'secondary': '#28A745',
+                        'accent': '#FF6B35',
+                        'neutral': '#F8F9FA',
+                        'text-primary': '#212529',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-neutral text-text-primary">
+    <!-- @COMPONENT: LandingPage -->
+    <div id="landing-page" class="min-h-screen">
+        <!-- Navigation Header -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i class="fas fa-leaf text-secondary text-2xl mr-3"></i>
+                            <span class="text-xl font-bold text-primary">COAS Carbon Platform</span>
+                        </div>
+                        <div class="hidden md:block ml-10">
+                            <div class="flex items-baseline space-x-8">
+                                <a href="#features" class="text-gray-600 hover:text-primary transition-colors">Features</a>
+                                <a href="#compliance" class="text-gray-600 hover:text-primary transition-colors">SARS Compliance</a>
+                                <a href="#pricing" class="text-gray-600 hover:text-primary transition-colors">Pricing</a>
+                                <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="showLoginModal()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </button>
+                        <button onclick="showDemoModal()" class="bg-secondary text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            Request Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <!-- Professional carbon trading office environment with modern displays -->
+        <section class="relative bg-gradient-to-r from-primary to-blue-800 text-white" 
+                 style="background-image: linear-gradient(rgba(0, 102, 204, 0.8), rgba(0, 102, 204, 0.8)), url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h1 class="text-4xl lg:text-6xl font-bold mb-6">South Africa's Official Carbon Offset Trading Platform</h1>
+                        <p class="text-xl mb-8 text-blue-100">Purchase verified carbon credits, generate SARS-compliant COAS retirement certificates, and meet your carbon tax obligations through our secure B2B platform.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="showDemoModal()" class="bg-secondary hover:bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors">
+                                <i class="fas fa-play mr-2"></i>Get Started
+                            </button>
+                            <a href="#features" class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block">
+                        <div class="bg-white rounded-xl p-6 shadow-2xl">
+                            <h3 class="text-primary text-xl font-semibold mb-4">Live Market Data</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Current COAS Price</span>
+                                    <span class="text-secondary font-bold">R134.50/tonne</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Active Projects</span>
+                                    <span class="text-primary font-bold">250+</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Credits Retired</span>
+                                    <span class="text-secondary font-bold">1.2M tonnes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-4">Complete Carbon Offset Management</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our platform integrates with South Africa's official COAS system to provide seamless carbon credit trading and SARS compliance.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-certificate text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">SARS-Compliant Certificates</h3>
+                        <p class="text-gray-600">Generate official COAS retirement certificates with SHA-256 verification for carbon tax offset claims.</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Secure Dual-Control</h3>
+                        <p class="text-gray-600">Immutable audit trails and dual-approval workflows ensure regulatory compliance and security.</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Real-Time Inventory</h3>
+                        <p class="text-gray-600">Track credit lots, manage allocations, and monitor retirement status with live updates.</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Role-Based Access</h3>
+                        <p class="text-gray-600">CFO, Operations, and Admin roles with appropriate permissions and company scoping.</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-file-contract text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Verified Standards</h3>
+                        <p class="text-gray-600">Support for Verra, Gold Standard, and CDM projects approved by South African authorities.</p>
+                    </div>
+                    
+                    <div class="bg-neutral rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
+                        <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-sync-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Automated Reconciliation</h3>
+                        <p class="text-gray-600">Daily reconciliation reports and comprehensive audit logging for regulatory compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SARS Compliance Section -->
+        <section id="compliance" class="py-20 bg-neutral">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-primary mb-6">SARS-Approved Carbon Tax Compliance</h2>
+                        <p class="text-lg text-gray-600 mb-6">Our platform is directly integrated with South Africa's Carbon Offset Administration System (COAS), ensuring all certificates meet SARS requirements for carbon tax offset claims.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center mt-1 mr-3">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Official COAS Integration</h4>
+                                    <p class="text-gray-600">Direct connection to carbon.energy.gov.za for verified credit retirement.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center mt-1 mr-3">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">SHA-256 Certificate Verification</h4>
+                                    <p class="text-gray-600">Cryptographic proof of authenticity with QR code verification.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center mt-1 mr-3">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Immutable Audit Trail</h4>
+                                    <p class="text-gray-600">Complete transaction history for regulatory compliance and auditing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <!-- Modern office environment focused on regulatory compliance -->
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Professional compliance documentation and financial reports" 
+                             class="w-full h-48 object-cover rounded-lg mb-6">
+                        
+                        <h3 class="text-xl font-semibold mb-4">Sample COAS Certificate</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Company:</span>
+                                <span class="font-medium">Acme Corporation (Pty) Ltd</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Project:</span>
+                                <span class="font-medium">Renewable Energy - Wind Farm</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Standard:</span>
+                                <span class="font-medium">Verra VCS</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tonnes Retired:</span>
+                                <span class="font-medium">1,000 tCO₂e</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">COAS Reference:</span>
+                                <span class="font-medium">COAS-2025-000123</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">SHA-256:</span>
+                                <span class="font-mono text-xs">a1b2c3d4...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: LandingPage -->
+
+    <!-- @COMPONENT: CFODashboard -->
+    <div id="cfo-dashboard" class="min-h-screen bg-neutral hidden">
+        <!-- Top Navigation -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-leaf text-secondary text-xl mr-3"></i>
+                        <span class="text-lg font-bold text-primary">COAS Platform</span>
+                        <span class="ml-4 px-3 py-1 bg-blue-100 text-primary text-sm rounded-full">CFO Portal</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-building mr-2"></i>
+                            <span data-bind="company.name">Acme Corporation</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-user mr-2"></i>
+                            <span data-bind="user.name">John Smith</span>
+                        </div>
+                        <button onclick="logout()" class="text-gray-600 hover:text-primary">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Estimated Carbon Tax Liability</p>
+                            <p class="text-2xl font-bold text-primary" data-bind="dashboard.taxLiability">R 245,000</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">For tax year 2025</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Offsets Purchased</p>
+                            <p class="text-2xl font-bold text-secondary" data-bind="dashboard.offsetsPurchased">1,850 tonnes</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-secondary text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-secondary mt-2">75% of liability covered</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Certificates Ready</p>
+                            <p class="text-2xl font-bold text-primary" data-bind="dashboard.certificatesReady">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-certificate text-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">Available for download</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions & Orders -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button onclick="showBuyOffsetsModal()" class="w-full bg-secondary hover:bg-green-600 text-white px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-shopping-cart mr-2"></i>Buy Carbon Offsets
+                        </button>
+                        <button onclick="showCertificatesModal()" class="w-full bg-primary hover:bg-blue-700 text-white px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-download mr-2"></i>Download Certificates
+                        </button>
+                        <button onclick="showTaxCalculator()" class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-calculator mr-2"></i>Tax Calculator
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm border">
+                    <h3 class="text-lg font-semibold mb-4">Recent Orders</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Order ID</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Tonnes</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Amount</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Status</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: orders.map(order => ( -->
+                                <tr class="border-b border-gray-100" data-mock="true">
+                                    <td class="py-3 text-sm">#ORD-2025-001</td>
+                                    <td class="py-3 text-sm">500</td>
+                                    <td class="py-3 text-sm">R 67,250</td>
+                                    <td class="py-3">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Completed</span>
+                                    </td>
+                                    <td class="py-3">
+                                        <button class="text-primary hover:underline text-sm">
+                                            <i class="fas fa-download mr-1"></i>Certificate
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100" data-mock="true">
+                                    <td class="py-3 text-sm">#ORD-2025-002</td>
+                                    <td class="py-3 text-sm">1000</td>
+                                    <td class="py-3 text-sm">R 134,500</td>
+                                    <td class="py-3">
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Retirement in Progress</span>
+                                    </td>
+                                    <td class="py-3">
+                                        <button class="text-gray-400 text-sm cursor-not-allowed">
+                                            <i class="fas fa-clock mr-1"></i>Pending
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100" data-mock="true">
+                                    <td class="py-3 text-sm">#ORD-2025-003</td>
+                                    <td class="py-3 text-sm">350</td>
+                                    <td class="py-3 text-sm">R 47,075</td>
+                                    <td class="py-3">
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Allocated</span>
+                                    </td>
+                                    <td class="py-3">
+                                        <button class="text-primary hover:underline text-sm">View Details</button>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CFODashboard -->
+
+    <!-- @COMPONENT: OPSDashboard -->
+    <div id="ops-dashboard" class="min-h-screen bg-neutral hidden">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-leaf text-secondary text-xl mr-3"></i>
+                        <span class="text-lg font-bold text-primary">COAS Platform</span>
+                        <span class="ml-4 px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">Operations Console</span>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-clipboard-check mr-2"></i>
+                            <span>Pending Approvals: <span class="font-semibold text-accent" data-bind="pendingApprovals">7</span></span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-user mr-2"></i>
+                            <span data-bind="user.name">Sarah Johnson</span>
+                        </div>
+                        <button onclick="logout()" class="text-gray-600 hover:text-primary">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Inventory Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Available Credits</p>
+                            <p class="text-2xl font-bold text-secondary" data-bind="inventory.available">45,320</p>
+                        </div>
+                        <i class="fas fa-boxes text-secondary text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Locked Credits</p>
+                            <p class="text-2xl font-bold text-accent" data-bind="inventory.locked">8,750</p>
+                        </div>
+                        <i class="fas fa-lock text-accent text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Retired Credits</p>
+                            <p class="text-2xl font-bold text-gray-600" data-bind="inventory.retired">156,890</p>
+                        </div>
+                        <i class="fas fa-check-circle text-gray-600 text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Active Projects</p>
+                            <p class="text-2xl font-bold text-primary" data-bind="inventory.projects">28</p>
+                        </div>
+                        <i class="fas fa-project-diagram text-primary text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Tabs -->
+            <div class="bg-white rounded-xl shadow-sm border">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button onclick="showTab('pending-orders')" id="tab-pending-orders" class="py-4 px-1 border-b-2 border-accent text-accent font-medium text-sm">
+                            Pending Orders (4)
+                        </button>
+                        <button onclick="showTab('inventory')" id="tab-inventory" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            Credit Lots
+                        </button>
+                        <button onclick="showTab('approvals')" id="tab-approvals" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            Dual Approvals (7)
+                        </button>
+                        <button onclick="showTab('registry')" id="tab-registry" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            Registry Status
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Pending Orders Tab -->
+                <div id="content-pending-orders" class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">Orders Awaiting Allocation</h3>
+                        <div class="flex items-center space-x-2">
+                            <input type="text" placeholder="Search orders..." class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Order ID</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Company</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Tonnes</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Amount</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Status</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: pendingOrders.map(order => ( -->
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm font-medium">#ORD-2025-004</td>
+                                    <td class="py-4 text-sm">Green Mining Corp</td>
+                                    <td class="py-4 text-sm">750</td>
+                                    <td class="py-4 text-sm">R 100,875</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Paid</span>
+                                    </td>
+                                    <td class="py-4">
+                                        <button onclick="showAllocationModal('ORD-2025-004')" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm mr-2">
+                                            <i class="fas fa-cog mr-1"></i>Allocate
+                                        </button>
+                                        <button class="text-primary hover:underline text-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm font-medium">#ORD-2025-005</td>
+                                    <td class="py-4 text-sm">Acme Manufacturing</td>
+                                    <td class="py-4 text-sm">1200</td>
+                                    <td class="py-4 text-sm">R 161,400</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Paid</span>
+                                    </td>
+                                    <td class="py-4">
+                                        <button onclick="showAllocationModal('ORD-2025-005')" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm mr-2">
+                                            <i class="fas fa-cog mr-1"></i>Allocate
+                                        </button>
+                                        <button class="text-primary hover:underline text-sm">View</button>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div id="content-inventory" class="p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">Credit Lot Inventory</h3>
+                        <button onclick="showAddLotModal()" class="bg-secondary hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm">
+                            <i class="fas fa-plus mr-2"></i>Add Credit Lot
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Project</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Standard</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Vintage</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Total</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Available</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Locked</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Retired</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: creditLots.map(lot => ( -->
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm">Wind Farm Karoo</td>
+                                    <td class="py-4 text-sm">Verra VCS</td>
+                                    <td class="py-4 text-sm">2024</td>
+                                    <td class="py-4 text-sm">15,000</td>
+                                    <td class="py-4 text-sm font-medium text-secondary">12,500</td>
+                                    <td class="py-4 text-sm text-accent">1,500</td>
+                                    <td class="py-4 text-sm text-gray-600">1,000</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">In Custody</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm">Solar Farm Western Cape</td>
+                                    <td class="py-4 text-sm">Gold Standard</td>
+                                    <td class="py-4 text-sm">2024</td>
+                                    <td class="py-4 text-sm">25,000</td>
+                                    <td class="py-4 text-sm font-medium text-secondary">18,320</td>
+                                    <td class="py-4 text-sm text-accent">3,250</td>
+                                    <td class="py-4 text-sm text-gray-600">3,430</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">In Custody</span>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Dual Approvals Tab -->
+                <div id="content-approvals" class="p-6 hidden">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2">Retirement Requests Awaiting Approval</h3>
+                        <p class="text-sm text-gray-600">Dual-control process requires two different OPS users to approve retirement requests.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- @MAP: retirementRequests.map(request => ( -->
+                        <div class="border border-gray-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <h4 class="font-medium text-sm mr-3">Order #ORD-2025-002</h4>
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Awaiting Second Approval</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-gray-600">Company:</span>
+                                            <p class="font-medium">Tech Solutions Ltd</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-600">Tonnes:</span>
+                                            <p class="font-medium">1,000</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-600">First Approver:</span>
+                                            <p class="font-medium">Mike Chen</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-600">Date Requested:</span>
+                                            <p class="font-medium">2025-01-15</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <button onclick="showApprovalModal('ORD-2025-002')" class="bg-secondary hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm">
+                                        <i class="fas fa-check mr-1"></i>Approve
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Registry Status Tab -->
+                <div id="content-registry" class="p-6 hidden">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold">COAS Registry Status Feed</h3>
+                        <p class="text-sm text-gray-600">Real-time status updates from the Carbon Offset Administration System</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- @MAP: registryUpdates.map(update => ( -->
+                        <div class="flex items-start border-l-4 border-secondary pl-4 py-3" data-mock="true">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-1">
+                                    <span class="text-sm font-medium">Retirement Confirmed</span>
+                                    <span class="ml-2 text-xs text-gray-500">2 hours ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Order #ORD-2025-001 - 500 tonnes successfully retired. COAS Reference: COAS-2025-000123</p>
+                            </div>
+                            <i class="fas fa-check-circle text-secondary ml-3"></i>
+                        </div>
+
+                        <div class="flex items-start border-l-4 border-yellow-400 pl-4 py-3" data-mock="true">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-1">
+                                    <span class="text-sm font-medium">Retirement In Progress</span>
+                                    <span class="ml-2 text-xs text-gray-500">4 hours ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Order #ORD-2025-002 - 1,000 tonnes submitted to COAS registry for retirement processing</p>
+                            </div>
+                            <i class="fas fa-clock text-yellow-400 ml-3"></i>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: OPSDashboard -->
+
+    <!-- @COMPONENT: AdminDashboard -->
+    <div id="admin-dashboard" class="min-h-screen bg-neutral hidden">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-leaf text-secondary text-xl mr-3"></i>
+                        <span class="text-lg font-bold text-primary">COAS Platform</span>
+                        <span class="ml-4 px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full">Admin Panel</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            <span>System Administrator</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-user mr-2"></i>
+                            <span data-bind="user.name">Alice Admin</span>
+                        </div>
+                        <button onclick="logout()" class="text-gray-600 hover:text-primary">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Admin Overview Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Total Companies</p>
+                            <p class="text-2xl font-bold text-primary" data-bind="admin.totalCompanies">47</p>
+                        </div>
+                        <i class="fas fa-building text-primary text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Active Users</p>
+                            <p class="text-2xl font-bold text-secondary" data-bind="admin.activeUsers">134</p>
+                        </div>
+                        <i class="fas fa-users text-secondary text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Pending KYC</p>
+                            <p class="text-2xl font-bold text-accent" data-bind="admin.pendingKyc">12</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-accent text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">System Health</p>
+                            <p class="text-2xl font-bold text-secondary">99.8%</p>
+                        </div>
+                        <i class="fas fa-heartbeat text-secondary text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="bg-white rounded-xl shadow-sm border">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button onclick="showAdminTab('companies')" id="admin-tab-companies" class="py-4 px-1 border-b-2 border-primary text-primary font-medium text-sm">
+                            Companies & KYC
+                        </button>
+                        <button onclick="showAdminTab('users')" id="admin-tab-users" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            User Management
+                        </button>
+                        <button onclick="showAdminTab('audit')" id="admin-tab-audit" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            Audit Trail
+                        </button>
+                        <button onclick="showAdminTab('system')" id="admin-tab-system" class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                            System Settings
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Companies & KYC Tab -->
+                <div id="admin-content-companies" class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">Company Management & KYC Status</h3>
+                        <button onclick="showAddCompanyModal()" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                            <i class="fas fa-plus mr-2"></i>Add Company
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Company Name</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Registration #</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">VAT Number</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">KYC Status</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Users</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: companies.map(company => ( -->
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm font-medium">Acme Corporation (Pty) Ltd</td>
+                                    <td class="py-4 text-sm">2019/123456/07</td>
+                                    <td class="py-4 text-sm">4123456789</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Approved</span>
+                                    </td>
+                                    <td class="py-4 text-sm">3</td>
+                                    <td class="py-4 space-x-2">
+                                        <button class="text-primary hover:underline text-sm">Edit</button>
+                                        <button class="text-primary hover:underline text-sm">View Users</button>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm font-medium">Green Mining Corp</td>
+                                    <td class="py-4 text-sm">2020/234567/07</td>
+                                    <td class="py-4 text-sm">4234567890</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Pending</span>
+                                    </td>
+                                    <td class="py-4 text-sm">2</td>
+                                    <td class="py-4 space-x-2">
+                                        <button class="text-secondary hover:underline text-sm">Approve KYC</button>
+                                        <button class="text-primary hover:underline text-sm">Review</button>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- User Management Tab -->
+                <div id="admin-content-users" class="p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">User Accounts & Roles</h3>
+                        <button onclick="showAddUserModal()" class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                            <i class="fas fa-user-plus mr-2"></i>Add User
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Name</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Email</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Company</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Role</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">MFA</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Last Login</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: users.map(user => ( -->
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm font-medium">John Smith</td>
+                                    <td class="py-4 text-sm">john.smith@acme.co.za</td>
+                                    <td class="py-4 text-sm">Acme Corporation</td>
+                                    <td class="py-4">
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">CFO</span>
+                                    </td>
+                                    <td class="py-4">
+                                        <i class="fas fa-check-circle text-secondary"></i>
+                                    </td>
+                                    <td class="py-4 text-sm">2025-01-16 09:30</td>
+                                    <td class="py-4 space-x-2">
+                                        <button class="text-primary hover:underline text-sm">Edit</button>
+                                        <button class="text-red-600 hover:underline text-sm">Disable</button>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Audit Trail Tab -->
+                <div id="admin-content-audit" class="p-6 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">System Audit Trail</h3>
+                        <div class="flex items-center space-x-2">
+                            <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                <option>All Actions</option>
+                                <option>User Login</option>
+                                <option>Order Created</option>
+                                <option>Credit Allocation</option>
+                                <option>Retirement Approval</option>
+                            </select>
+                            <input type="date" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Timestamp</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">User</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Action</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Entity</th>
+                                    <th class="text-left py-3 text-sm font-medium text-gray-600">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- @MAP: auditLogs.map(log => ( -->
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm">2025-01-16 14:23:15</td>
+                                    <td class="py-4 text-sm">sarah.johnson@coas.co.za</td>
+                                    <td class="py-4 text-sm">RETIREMENT_APPROVED</td>
+                                    <td class="py-4 text-sm">Order #ORD-2025-002</td>
+                                    <td class="py-4 text-sm">Second approval granted for 1,000 tonnes</td>
+                                </tr>
+                                <tr class="border-b border-gray-100 hover:bg-gray-50" data-mock="true">
+                                    <td class="py-4 text-sm">2025-01-16 13:45:32</td>
+                                    <td class="py-4 text-sm">mike.chen@coas.co.za</td>
+                                    <td class="py-4 text-sm">RETIREMENT_REQUESTED</td>
+                                    <td class="py-4 text-sm">Order #ORD-2025-002</td>
+                                    <td class="py-4 text-sm">First approval granted for 1,000 tonnes</td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- System Settings Tab -->
+                <div id="admin-content-system" class="p-6 hidden">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Carbon Pricing Settings</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Current Carbon Price (ZAR/tonne)</label>
+                                    <input type="number" value="134.50" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Processing Fee (%)</label>
+                                    <input type="number" value="2.5" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">COAS Registry Connection</h3>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-sm font-medium">Registry Status</span>
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Connected</span>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Last Sync:</span>
+                                        <span>2025-01-16 14:30:00</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">API Version:</span>
+                                        <span>v2.1</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Response Time:</span>
+                                        <span>245ms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AdminDashboard -->
+
+    <!-- @COMPONENT: LoginModal -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full">
+                <div class="text-center mb-6">
+                    <i class="fas fa-leaf text-secondary text-3xl mb-3"></i>
+                    <h2 class="text-2xl font-bold text-primary">Login to COAS Platform</h2>
+                    <p class="text-gray-600">Secure access to South Africa's carbon offset system</p>
+                </div>
+
+                <form data-event="submit:handleLogin">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+
+                        <div id="mfa-section" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">MFA Code</label>
+                            <input type="text" placeholder="000000" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-6 mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="text-primary focus:ring-primary border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </button>
+                        
+                        <div class="text-center text-sm text-gray-600">
+                            Need access? <a href="#" onclick="showDemoModal()" class="text-primary hover:underline">Request demo account</a>
+                        </div>
+                    </div>
+                </form>
+
+                <button onclick="closeModal('login-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoginModal -->
+
+    <!-- @COMPONENT: BuyOffsetsModal -->
+    <div id="buy-offsets-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl p-8 max-w-2xl w-full">
+                <h2 class="text-2xl font-bold text-primary mb-6">Purchase Carbon Offsets</h2>
+                
+                <form data-event="submit:handlePurchase">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tonnes Required</label>
+                            <input type="number" min="1" required id="tonnes-input" onchange="calculateTotal()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Preference</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+                                <option>Any Available Project</option>
+                                <option>Renewable Energy Only</option>
+                                <option>Forestry & AFOLU</option>
+                                <option>Waste Management</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-neutral rounded-lg p-4 mt-6">
+                        <h3 class="font-semibold mb-3">Order Summary</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span>Price per tonne:</span>
+                                <span>R 134.50</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tonnes:</span>
+                                <span id="tonnes-display">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Subtotal:</span>
+                                <span id="subtotal-display">R 0.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Processing fee (2.5%):</span>
+                                <span id="fee-display">R 0.00</span>
+                            </div>
+                            <hr class="my-2">
+                            <div class="flex justify-between font-semibold">
+                                <span>Total:</span>
+                                <span id="total-display">R 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4 mt-6">
+                        <button type="button" onclick="closeModal('buy-offsets-modal')" class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 bg-secondary hover:bg-green-600 text-white py-3 rounded-lg">
+                            <i class="fas fa-credit-card mr-2"></i>Proceed to Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: BuyOffsetsModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        
+        (function() {
+            // Navigation and UI state management
+            function showDashboard(role) {
+                // Hide all dashboards
+                document.getElementById('landing-page').classList.add('hidden');
+                document.getElementById('cfo-dashboard').classList.add('hidden');
+                document.getElementById('ops-dashboard').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.add('hidden');
+                
+                // Show selected dashboard
+                document.getElementById(role + '-dashboard').classList.remove('hidden');
+            }
+
+            function showTab(tabName) {
+                // Hide all tab contents
+                document.querySelectorAll('[id^="content-"]').forEach(el => el.classList.add('hidden'));
+                // Show selected tab content
+                document.getElementById('content-' + tabName).classList.remove('hidden');
+                
+                // Update tab styles
+                document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                    tab.classList.remove('border-accent', 'text-accent');
+                    tab.classList.add('border-transparent', 'text-gray-500');
+                });
+                document.getElementById('tab-' + tabName).classList.add('border-accent', 'text-accent');
+                document.getElementById('tab-' + tabName).classList.remove('border-transparent', 'text-gray-500');
+            }
+
+            function showAdminTab(tabName) {
+                // Hide all admin tab contents
+                document.querySelectorAll('[id^="admin-content-"]').forEach(el => el.classList.add('hidden'));
+                // Show selected tab content
+                document.getElementById('admin-content-' + tabName).classList.remove('hidden');
+                
+                // Update tab styles
+                document.querySelectorAll('[id^="admin-tab-"]').forEach(tab => {
+                    tab.classList.remove('border-primary', 'text-primary');
+                    tab.classList.add('border-transparent', 'text-gray-500');
+                });
+                document.getElementById('admin-tab-' + tabName).classList.add('border-primary', 'text-primary');
+                document.getElementById('admin-tab-' + tabName).classList.remove('border-transparent', 'text-gray-500');
+            }
+
+            function showLoginModal() {
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+
+            function showDemoModal() {
+                alert('Demo request functionality would be implemented here. For this mockup, click OK and then use the role selector to explore different dashboards.');
+                closeModal('login-modal');
+                showRoleSelector();
+            }
+
+            function showRoleSelector() {
+                const roleChoice = prompt('Select role to demo:\n1. CFO Dashboard\n2. Operations Console\n3. Admin Panel\n\nEnter 1, 2, or 3:');
+                
+                switch(roleChoice) {
+                    case '1':
+                        showDashboard('cfo');
+                        break;
+                    case '2':
+                        showDashboard('ops');
+                        break;
+                    case '3':
+                        showDashboard('admin');
+                        break;
+                    default:
+                        showDashboard('cfo'); // Default to CFO
+                }
+            }
+
+            function showBuyOffsetsModal() {
+                document.getElementById('buy-offsets-modal').classList.remove('hidden');
+            }
+
+            function closeModal(modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+
+            function calculateTotal() {
+                const tonnes = parseInt(document.getElementById('tonnes-input').value) || 0;
+                const pricePerTonne = 134.50;
+                const subtotal = tonnes * pricePerTonne;
+                const fee = subtotal * 0.025;
+                const total = subtotal + fee;
+
+                document.getElementById('tonnes-display').textContent = tonnes;
+                document.getElementById('subtotal-display').textContent = 'R ' + subtotal.toFixed(2);
+                document.getElementById('fee-display').textContent = 'R ' + fee.toFixed(2);
+                document.getElementById('total-display').textContent = 'R ' + total.toFixed(2);
+            }
+
+            function showAllocationModal(orderId) {
+                alert(`Allocation modal for ${orderId} would open here. This would allow OPS users to select credit lots and assign specific serial numbers.`);
+            }
+
+            function showApprovalModal(orderId) {
+                alert(`Dual-approval modal for ${orderId} would open here. This would show retirement details and require confirmation from a second OPS user.`);
+            }
+
+            function logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    showDashboard('landing-page');
+                    document.getElementById('landing-page').classList.remove('hidden');
+                    document.getElementById('cfo-dashboard').classList.add('hidden');
+                    document.getElementById('ops-dashboard').classList.add('hidden');
+                    document.getElementById('admin-dashboard').classList.add('hidden');
+                }
+            }
+
+            // Make functions global for onclick handlers
+            window.showDashboard = showDashboard;
+            window.showTab = showTab;
+            window.showAdminTab = showAdminTab;
+            window.showLoginModal = showLoginModal;
+            window.showDemoModal = showDemoModal;
+            window.showBuyOffsetsModal = showBuyOffsetsModal;
+            window.closeModal = closeModal;
+            window.calculateTotal = calculateTotal;
+            window.showAllocationModal = showAllocationModal;
+            window.showApprovalModal = showApprovalModal;
+            window.logout = logout;
+
+            // Initialize default tab states
+            document.addEventListener('DOMContentLoaded', function() {
+                showTab('pending-orders');
+                showAdminTab('companies');
+            });
+        })();
+    </script>
+</body>
+</html>

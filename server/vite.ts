@@ -41,6 +41,12 @@ export async function setupVite(app: Express, server: Server) {
   });
 
   app.use(vite.middlewares);
+
+  // Serve generated certificates from server/public/certificates in dev
+  app.use(
+    "/certificates",
+    express.static(path.resolve(import.meta.dirname, "public", "certificates")),
+  );
   app.use("*", async (req, res, next) => {
     const url = req.originalUrl;
 

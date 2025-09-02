@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
@@ -57,15 +58,38 @@ app.use((req, res, next) => {
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  // Default to 5000 if not specified. If the port is busy, automatically
+  // try the next available port to avoid EADDRINUSE crashes in local dev.
+  const desiredPort = parseInt(process.env.PORT || '5000', 10);
+  const host = process.env.HOST || '127.0.0.1';
+  const reusePort = process.env.REUSE_PORT === 'true';
+
+  async function listenWithFallback(startPort: number, maxAttempts = 20): Promise<number> {
+    let attempts = 0;
+    let current = startPort;
+
+    return await new Promise<number>((resolve, reject) => {
+      const tryListen = (portToTry: number) => {
+        const opts: any = { port: portToTry, host };
+        if (reusePort) opts.reusePort = true;
+
+        server.listen(opts, () => resolve(portToTry));
+
+        server.once('error', (err: any) => {
+          if (err && err.code === 'EADDRINUSE' && attempts < maxAttempts) {
+            attempts += 1;
+            current += 1;
+            tryListen(current);
+          } else {
+            reject(err);
+          }
+        });
+      };
+
+      tryListen(current);
+    });
+  }
+
+  const chosenPort = await listenWithFallback(desiredPort);
+  log(`serving on ${host}:${chosenPort}`);
 })();

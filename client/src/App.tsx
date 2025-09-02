@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,9 +9,19 @@ import CFODashboard from "@/pages/cfo-dashboard";
 import OPSConsole from "@/pages/ops-console";
 import AdminPanel from "@/pages/admin-panel";
 import NotFound from "@/pages/not-found";
+import BootstrapPage from "./pages/bootstrap";
+import { useEffect } from "react";
 
 function Router() {
   const { user, isLoading, isAuthenticated } = useAuth();
+  const [location, navigate] = useLocation();
+
+  // If unauthenticated and trying to access any non-root route, redirect to landing with login modal
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated && location !== "/") {
+      navigate("/?login=true", { replace: true });
+    }
+  }, [isLoading, isAuthenticated, location, navigate]);
 
   if (isLoading) {
     return (
@@ -34,23 +44,35 @@ function Router() {
         <Route path="/" component={Landing} />
       ) : (
         <>
-          <Route path="/" component={() => {
-            // Route based on user role from current company
-            const role = user?.currentCompany?.role || 'CFO'; // Default to CFO
-            switch (role) {
-              case 'CFO':
-                return <CFODashboard />;
-              case 'OPS':
-                return <OPSConsole />;
-              case 'ADMIN':
-                return <AdminPanel />;
-              default:
-                return <CFODashboard />;
-            }
-          }} />
-          <Route path="/cfo" component={CFODashboard} />
-          <Route path="/ops" component={OPSConsole} />
-          <Route path="/admin" component={AdminPanel} />
+          {/* If user needs bootstrap, send them to the bootstrap page */}
+          {user?.needsBootstrap ? (
+            <Route path="/" component={BootstrapPage} />
+          ) : (
+            <>
+              <Route
+                path="/"
+                component={() => {
+                  console.log('Routing to:', user?.needsBootstrap ? 'BootstrapPage' : 'Dashboard based on role');
+                  // Route based on user role from current company
+                  const role = user?.currentCompany?.role || 'CFO'; // Default to CFO
+                  switch (role) {
+                    case 'CFO':
+                      return <CFODashboard />;
+                    case 'OPS':
+                      return <OPSConsole />;
+                    case 'ADMIN':
+                      return <AdminPanel />;
+                    default:
+                      return <CFODashboard />;
+                  }
+                }}
+              />
+              <Route path="/bootstrap" component={BootstrapPage} />
+              <Route path="/cfo" component={CFODashboard} />
+              <Route path="/ops" component={OPSConsole} />
+              <Route path="/admin" component={AdminPanel} />
+            </>
+          )}
         </>
       )}
       <Route component={NotFound} />

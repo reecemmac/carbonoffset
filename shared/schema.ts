@@ -34,6 +34,7 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  passwordHash: text("password_hash"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -98,6 +99,13 @@ export const orders = pgTable("orders", {
   pricePerT: numeric("price_per_t", { precision: 12, scale: 2 }).notNull(),
   currency: text("currency").notNull().default('ZAR'),
   status: text("status").notNull().default('PENDING_PAYMENT'),
+  // Pricing fields
+  platformFee: numeric("platform_fee", { precision: 12, scale: 2 }).notNull().default(sql`0`),
+  processingFee: numeric("processing_fee", { precision: 12, scale: 2 }).notNull().default(sql`0`),
+  subtotal: numeric("subtotal", { precision: 12, scale: 2 }).notNull().default(sql`0`),
+  vatRatePct: numeric("vat_rate_pct", { precision: 5, scale: 2 }).notNull().default(sql`0`),
+  vatAmount: numeric("vat_amount", { precision: 12, scale: 2 }).notNull().default(sql`0`),
+  totalAmount: numeric("total_amount", { precision: 12, scale: 2 }).notNull().default(sql`0`),
   createdBy: varchar("created_by").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 }, (table) => ({
@@ -259,6 +267,12 @@ export const insertCertificateSchema = createInsertSchema(certificates).omit({
   issuedAt: true,
 });
 
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Export types
 export type InsertCompany = z.infer<typeof insertCompanySchema>;
 export type Company = typeof companies.$inferSelect;
@@ -283,6 +297,9 @@ export type Retirement = typeof retirements.$inferSelect;
 
 export type InsertCertificate = z.infer<typeof insertCertificateSchema>;
 export type Certificate = typeof certificates.$inferSelect;
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+// Note: User type already exported above. Avoid duplicate identifier.
 
 export type AuditLogEntry = typeof auditLog.$inferSelect;
 

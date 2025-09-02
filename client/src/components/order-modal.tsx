@@ -12,11 +12,12 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { X, Calculator } from "lucide-react";
+import type { Project } from "@shared/schema";
 
 interface OrderModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (orderData: any) => void;
+  onSubmit: (orderData: { qtyTonnes: number; selectedProjectId: string }) => void;
   isLoading: boolean;
 }
 
@@ -25,7 +26,7 @@ export default function OrderModal({ isOpen, onClose, onSubmit, isLoading }: Ord
   const [selectedProject, setSelectedProject] = useState("");
 
   // Fetch available projects
-  const { data: projects = [] } = useQuery({
+  const { data: projects = [] } = useQuery<Project[]>({
     queryKey: ["/api/projects"],
     enabled: isOpen,
     retry: false,
@@ -41,11 +42,19 @@ export default function OrderModal({ isOpen, onClose, onSubmit, isLoading }: Ord
   const pricePerTonne = 170;
   const platformFeeRate = 0.02;
   const processingFee = 250;
-  const carbonTaxRate = 375;
+  const TAX_RATE_PER_TON = Number.parseFloat((import.meta as any).env?.VITE_TAX_RATE_PER_TON ?? '236');
+  const carbonTaxRate = TAX_RATE_PER_TON;
+  const VAT_RATE_PERCENT = Number.parseFloat((import.meta as any).env?.VITE_VAT_RATE_PERCENT ?? '15.5');
+  const VAT_RATE = isNaN(VAT_RATE_PERCENT) ? 0.155 : VAT_RATE_PERCENT / 100;
+
+  // Money formatter (2 decimals)
+  const formatMoney = (n: number) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const creditCost = quantity * pricePerTonne;
   const platformFee = creditCost * platformFeeRate;
-  const totalCost = creditCost + platformFee + processingFee;
+  const subtotal = creditCost + platformFee + processingFee;
+  const vatAmount = subtotal * VAT_RATE;
+  const totalCost = subtotal + vatAmount;
   const taxSavings = quantity * carbonTaxRate;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -96,19 +105,23 @@ export default function OrderModal({ isOpen, onClose, onSubmit, isLoading }: Ord
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Credits ({quantity} tonnes @ R{pricePerTonne}/tonne)</span>
-                  <span data-testid="text-credit-cost">R {creditCost.toLocaleString()}</span>
+                  <span data-testid="text-credit-cost">R {formatMoney(creditCost)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Platform Fee (2%)</span>
-                  <span data-testid="text-platform-fee">R {Math.round(platformFee).toLocaleString()}</span>
+                  <span data-testid="text-platform-fee">R {formatMoney(platformFee)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Processing Fee</span>
-                  <span>R {processingFee.toLocaleString()}</span>
+                  <span>R {formatMoney(processingFee)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>VAT ({VAT_RATE_PERCENT}%)</span>
+                  <span>R {formatMoney(vatAmount)}</span>
                 </div>
                 <div className="border-t pt-2 flex justify-between font-semibold">
-                  <span>Total</span>
-                  <span data-testid="text-total-cost">R {totalCost.toLocaleString()}</span>
+                  <span>Total (incl. VAT)</span>
+                  <span data-testid="text-total-cost">R {formatMoney(totalCost)}</span>
                 </div>
               </div>
               
@@ -133,7 +146,7 @@ export default function OrderModal({ isOpen, onClose, onSubmit, isLoading }: Ord
                   No projects available. Please contact your administrator.
                 </div>
               ) : (
-                projects.map((project: any) => (
+                projects.map((project: Project) => (
                   <div key={project.id} className="flex items-center space-x-3 p-4 border rounded-lg">
                     <RadioGroupItem 
                       value={project.id} 

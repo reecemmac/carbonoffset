@@ -18,11 +18,12 @@ import {
   AlertCircle,
   FileText
 } from "lucide-react";
+import type { Certificate } from "@shared/schema";
 
 interface CertificateModalProps {
   isOpen: boolean;
   onClose: () => void;
-  certificates: any[];
+  certificates: Certificate[];
 }
 
 export default function CertificateModal({ isOpen, onClose, certificates }: CertificateModalProps) {
@@ -66,7 +67,7 @@ export default function CertificateModal({ isOpen, onClose, certificates }: Cert
               </p>
             </div>
           ) : (
-            certificates.map((certificate: any) => (
+            certificates.map((certificate: Certificate) => (
               <Card key={certificate.id} className="border border-gray-200">
                 <CardContent className="p-6">
                   <div className="flex justify-between items-start">

@@ -44,6 +44,26 @@ import {
   CheckCircle,
 } from "lucide-react";
 
+import type {
+  Company,
+  Project,
+  InsertCompany,
+  InsertProject,
+  InsertCompanyUser,
+  AuditLogEntry,
+} from "@shared/schema";
+
+type ReconciliationRow = {
+  id: string;
+  projectName: string;
+  standard: string;
+  vintageYear: number;
+  qtyTotal: number;
+  qtyFree: number;
+  qtyLocked: number;
+  qtyRetired: number;
+};
+
 export default function AdminPanel() {
   const { user, isLoading: authLoading, isAuthenticated } = useAuth();
   const { toast } = useToast();
@@ -62,43 +82,43 @@ export default function AdminPanel() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = "/?login=true";
       }, 500);
       return;
     }
   }, [isAuthenticated, authLoading, toast]);
 
   // Fetch companies
-  const { data: companies = [] } = useQuery({
+  const { data: companies = [] } = useQuery<Company[]>({
     queryKey: ["/api/companies"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch projects
-  const { data: projects = [] } = useQuery({
+  const { data: projects = [] } = useQuery<Project[]>({
     queryKey: ["/api/projects"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch audit logs
-  const { data: auditLogs = [] } = useQuery({
+  const { data: auditLogs = [] } = useQuery<AuditLogEntry[]>({
     queryKey: ["/api/audit"],
     enabled: !!user,
     retry: false,
   });
 
   // Fetch reconciliation data
-  const { data: reconciliation = [] } = useQuery({
+  const { data: reconciliation = [] } = useQuery<ReconciliationRow[]>({
     queryKey: ["/api/reconciliation/daily"],
     enabled: !!user,
     retry: false,
   });
 
   // Create company mutation
-  const createCompanyMutation = useMutation({
-    mutationFn: async (companyData: any) => {
+  const createCompanyMutation = useMutation<Response, Error, InsertCompany>({
+    mutationFn: async (companyData) => {
       return await apiRequest("POST", "/api/companies", companyData);
     },
     onSuccess: () => {
@@ -117,7 +137,7 @@ export default function AdminPanel() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -130,8 +150,8 @@ export default function AdminPanel() {
   });
 
   // Create user mutation
-  const createUserMutation = useMutation({
-    mutationFn: async (userData: any) => {
+  const createUserMutation = useMutation<Response, Error, InsertCompanyUser>({
+    mutationFn: async (userData) => {
       return await apiRequest("POST", "/api/users", userData);
     },
     onSuccess: () => {
@@ -149,7 +169,7 @@ export default function AdminPanel() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -162,8 +182,8 @@ export default function AdminPanel() {
   });
 
   // Create project mutation
-  const createProjectMutation = useMutation({
-    mutationFn: async (projectData: any) => {
+  const createProjectMutation = useMutation<Response, Error, InsertProject>({
+    mutationFn: async (projectData) => {
       return await apiRequest("POST", "/api/projects", projectData);
     },
     onSuccess: () => {
@@ -182,7 +202,7 @@ export default function AdminPanel() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/?login=true";
         }, 500);
         return;
       }
@@ -197,34 +217,40 @@ export default function AdminPanel() {
   const handleCreateCompany = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const name = String(formData.get('name') || '');
+    const regNumber = formData.get('regNumber');
+    const vatNumber = formData.get('vatNumber');
     createCompanyMutation.mutate({
-      name: formData.get('name'),
-      regNumber: formData.get('regNumber'),
-      vatNumber: formData.get('vatNumber'),
-    });
+      name,
+      regNumber: regNumber ? String(regNumber) : undefined,
+      vatNumber: vatNumber ? String(vatNumber) : undefined,
+    } as InsertCompany);
   };
 
   const handleCreateUser = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const userId = String(formData.get('userId') || '');
+    const companyId = String(formData.get('companyId') || '');
+    const role = String(formData.get('role') || '');
     createUserMutation.mutate({
-      userId: formData.get('userId'),
-      companyId: formData.get('companyId'),
-      role: formData.get('role'),
-    });
+      userId,
+      companyId,
+      role,
+    } as InsertCompanyUser);
   };
 
   const handleCreateProject = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     createProjectMutation.mutate({
-      name: formData.get('name'),
-      standard: formData.get('standard'),
-      registry: formData.get('registry'),
-      methodology: formData.get('methodology'),
-      country: formData.get('country'),
+      name: String(formData.get('name') || ''),
+      standard: String(formData.get('standard') || ''),
+      registry: String(formData.get('registry') || ''),
+      methodology: formData.get('methodology') ? String(formData.get('methodology')) : undefined,
+      country: String(formData.get('country') || ''),
       coasEligible: formData.get('coasEligible') === 'true',
-    });
+    } as InsertProject);
   };
 
   const getKycStatusColor = (status: string) => {
@@ -385,7 +411,7 @@ export default function AdminPanel() {
                         </TableCell>
                       </TableRow>
                     ) : (
-                      companies.map((company: any) => (
+                      companies.map((company: Company) => (
                         <TableRow key={company.id} data-testid={`row-company-${company.id}`}>
                           <TableCell className="font-medium">{company.name}</TableCell>
                           <TableCell>{company.regNumber || 'N/A'}</TableCell>
@@ -536,7 +562,7 @@ export default function AdminPanel() {
                         </TableCell>
                       </TableRow>
                     ) : (
-                      projects.map((project: any) => (
+                      projects.map((project: Project) => (
                         <TableRow key={project.id} data-testid={`row-project-${project.id}`}>
                           <TableCell className="font-medium">{project.name}</TableCell>
                           <TableCell>{project.standard}</TableCell>
@@ -573,7 +599,7 @@ export default function AdminPanel() {
                       No audit logs found.
                     </div>
                   ) : (
-                    auditLogs.map((log: any) => (
+                    auditLogs.map((log: AuditLogEntry) => (
                       <div key={log.id} className="flex items-start space-x-3 p-4 border rounded-lg" data-testid={`audit-${log.id}`}>
                         <Activity className="w-5 h-5 text-gray-400 mt-0.5" />
                         <div className="flex-1">
@@ -624,7 +650,7 @@ export default function AdminPanel() {
                         </TableCell>
                       </TableRow>
                     ) : (
-                      reconciliation.map((item: any) => (
+                      reconciliation.map((item: ReconciliationRow) => (
                         <TableRow key={item.id} data-testid={`recon-${item.id}`}>
                           <TableCell className="font-medium">{item.projectName}</TableCell>
                           <TableCell>{item.standard}</TableCell>
