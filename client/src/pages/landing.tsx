@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import NavigationHeader from "@/components/navigation-header";
 import AuthModal from "@/components/auth-modal";
-import { 
-  ShieldCheck, 
-  TrendingUp, 
-  FileText, 
-  Users, 
-  Zap, 
+import {
+  ShieldCheck,
+  TrendingUp,
+  FileText,
+  Users,
+  Zap,
   BarChart3,
   CheckCircle,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
   Globe2,
   Building2
 } from "lucide-react";
+import RotatingGlobe from "@/components/rotating-globe";
 
 export default function Landing() {
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -55,8 +56,8 @@ export default function Landing() {
               Purchase SARS-compliant carbon offsets, get COAS retirement certificates, and reduce your carbon tax liability through our integrated platform.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="bg-white text-primary hover:bg-gray-50 text-lg px-8 py-4 h-auto"
                 onClick={() => setShowAuthModal(true)}
                 data-testid="button-get-started"
@@ -64,14 +65,17 @@ export default function Landing() {
                 Start Buying Offsets
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
+              <Button
+                size="lg"
+                variant="outline"
                 className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4 h-auto"
                 data-testid="button-learn-more"
               >
                 Learn More
               </Button>
+            </div>
+            <div className="mt-16 h-64 sm:h-80 md:h-96">
+              <RotatingGlobe />
             </div>
           </div>
         </div>
